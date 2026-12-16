@@ -1,0 +1,59 @@
+$ git clone <repo> && cd <repo>
+$ sha256sum -c evidence/SHA256SUMS
+report.md: OK
+README.md: OK
+harness/loandelete.py: OK
+evidence/harness.log: OK
+evidence/transcript.txt: OK
+$ bash run_all.sh
+report.md: OK
+README.md: OK
+harness/loandelete.py: OK
+evidence/harness.log: OK
+evidence/transcript.txt: OK
+case=zero-loan-id result=temINVALID expected=temINVALID status=PASS sha256=38ff0e490eb7fa1cfbc64f3c99023ab53a54428106bcb37892b075b8653dc53b
+case=nonzero-loan-id result=tesSUCCESS expected=tesSUCCESS status=PASS sha256=aa3dee22aeed83e91bea73ee9906b8b43f173a5dfb43fd6d6364f9e1e2a006c3
+case=invalid-flags-none-defined result=tesSUCCESS expected=tesSUCCESS status=PASS sha256=dad5bef88dcaf3c66e629347a47206f7c1113526cd115ac79c5348ba9d6917b8
+case=missing-loan result=tecNO_ENTRY expected=tecNO_ENTRY status=PASS sha256=d17be5f4137c305523c321e25583ec560550641fdb04244f0ffad994af3d631b
+case=account-deletion-loan-gone result=tecNO_ENTRY expected=tecNO_ENTRY status=PASS sha256=5f7139348e6b28cb58787fde600cc57a24a178bcd09ee474fd1c15922892ce3e
+case=outstanding-payments result=tecHAS_OBLIGATIONS expected=tecHAS_OBLIGATIONS status=PASS sha256=62d97998c0f17cdfcadbc1696ad08e950209c3b67b6085f3825821f6a85b7891
+case=one-payment-remaining result=tecHAS_OBLIGATIONS expected=tecHAS_OBLIGATIONS status=PASS sha256=00353ef12be2d1f747df7661d73542060fb4faece94adfe7514a123f3236fa76
+case=missing-broker result=tecINTERNAL expected=tecINTERNAL status=PASS sha256=879a9236f5a7c2d3fc376b8ba3a9ceaa83937793f8e5a343ee0d55c30f97085e
+case=non-owner-non-borrower result=tecNO_PERMISSION expected=tecNO_PERMISSION status=PASS sha256=73a3efccd3afac4449cf9216c3affef71679631d752ee0a20a59f033d7969b23
+case=broker-owner-ok result=tesSUCCESS expected=tesSUCCESS status=PASS sha256=7cbe92bb26001ce824a499845d6b22bf52fb4e649c65f3bc774bc2ef0ea7c77c
+case=borrower-ok result=tesSUCCESS expected=tesSUCCESS status=PASS sha256=7f082219c6839f43e286bfb1d437f996343571ac5e7c2a7feccb422d58e1e21a
+case=fully-paid-deletable result=tesSUCCESS expected=tesSUCCESS status=PASS sha256=1f9a5915d626c1a8b6a37a4b4ea89d45ceef688baf1333a7552a793f6cef3eb2
+case=defaulted-payments-remain result=tecHAS_OBLIGATIONS expected=tecHAS_OBLIGATIONS status=PASS sha256=0197509daa4060019ec8fda6c5186cf890404c9688fc73b4aed640a96cfe31b2
+case=impaired-payments-remain result=tecHAS_OBLIGATIONS expected=tecHAS_OBLIGATIONS status=PASS sha256=33c3f81b5381d3c95a0d29f15926dab6ce2eff7dd8698f9b6bf2736057087610
+case=delete-ok result=tesSUCCESS:broker_owner_count-1:borrower_owner_count-1:debt_forgiven=0 expected=tesSUCCESS:broker_owner_count-1:borrower_owner_count-1:debt_forgiven=0 status=PASS sha256=4ca1c7b2755e60bf1cc101aadf94e7eb2236e0d3951b1d81160e1f18de23015a
+case=delete-last-loan-debt-forgiven result=tesSUCCESS:broker_owner_count-1:borrower_owner_count-1:debt_forgiven=7 expected=tesSUCCESS:broker_owner_count-1:borrower_owner_count-1:debt_forgiven=7 status=PASS sha256=439305a1585974af2e591fda320e961fd7177daa830ea5b4913719436bd42c86
+case=delete-missing-vault result=tefBAD_LEDGER expected=tefBAD_LEDGER status=PASS sha256=b30b082c20ce677abcfb1a5825f5a10eab09461ed94eff4995864a26f20a45dd
+case=delete-dir-remove-fails result=tefBAD_LEDGER expected=tefBAD_LEDGER status=PASS sha256=43fb94f29700b9a5b36178e508c45d08eeae44570211652ddab4732586f79a5c
+case=resource-exhaustion-1000-deletes result=1000 expected=1000 status=PASS sha256=63311684fc23b88aeea00abcbd38a1449a0373dfd0358ea8a8f394a53359679e
+case=resource-exhaustion-fee-bound result=50 expected=50 status=PASS sha256=b2572ab3ff53d2433bd7f5f1e0acd90e906002d57a5064db392592051b2be1f1
+case=manifest-report.md result=1b918489218d9cc869a7f8d405311109039bc9f154c20cee111cab01c678b741 expected=1b918489218d9cc869a7f8d405311109039bc9f154c20cee111cab01c678b741 status=PASS sha256=21ce674517556a0a4dde2badb65d6ead681feda09f11d9f4f589149cb1df796f
+case=manifest-README.md result=36bb534cdcbe8b048610bc96425cd1ec0d508ce8450cdb0f5f0da7e0f0dc22f8 expected=36bb534cdcbe8b048610bc96425cd1ec0d508ce8450cdb0f5f0da7e0f0dc22f8 status=PASS sha256=d5c7d26dd3a800543177171412509794d5bc9fcc2e01f328c6a5673deba8ee8b
+case=manifest-tamper-detected result=True expected=True status=PASS sha256=4dca0e55e4c73603462e331068092cdc9ff7fc0c941152b1e32a955fd99eb477
+manifest-tamper recorded=1b918489218d9cc869a7f8d405311109039bc9f154c20cee111cab01c678b741 actual=558122e61f35f82d0191b9fdaac2cccb3267faaf9907ef3cdf03016d0fdc9bde
+cases=23 passed=23
+harness=PASS
+report.md: OK
+README.md: OK
+harness/loandelete.py: OK
+evidence/harness.log: OK
+evidence/transcript.txt: OK
+exit=0
+$ tamper-abort check (same commands as CI tamper-abort job)
+report.md: FAILED
+README.md: OK
+harness/loandelete.py: OK
+evidence/harness.log: OK
+evidence/transcript.txt: OK
+sha256sum: WARNING: 1 computed checksum did NOT match
+ABORT before regeneration: manifest verification failed as expected
+report.md: OK
+README.md: OK
+harness/loandelete.py: OK
+evidence/harness.log: OK
+evidence/transcript.txt: OK
+manifest restored and verified OK
